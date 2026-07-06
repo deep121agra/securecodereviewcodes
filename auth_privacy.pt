@@ -1,0 +1,19 @@
+Title: Hardcoded Session Token (CWE-798)
+
+Location: auth.py → SESSIONS dictionary → line 4
+          SESSIONS = {"tok-abc": {"id": 1, "name": "ada"}}
+
+Vulnerability: Session token hardcoded in source code. Anyone with
+               codebase access gets valid credentials. No expiry,
+               no rotation, no proper session management.
+
+Impact: Authentication bypass — attacker sends
+        X-Session-Token: tok-abc header and gets
+        full authenticated access as user "ada".
+        Combined with SSRF — auth bypass + cloud
+        credential theft in one request.
+
+Fix: 1. Remove hardcoded tokens from code
+     2. Use proper session management — JWT or Flask-Login
+     3. Store sessions server-side with expiry
+     4. Use cryptographically random token generation

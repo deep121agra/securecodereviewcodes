@@ -1,0 +1,10 @@
+rules:
+  - id: ssrf-requests-get
+    mode: taint
+    pattern-sources:
+      - pattern: request.get_json(...)
+    pattern-sinks:
+      - pattern: requests.get(...)
+    message: "SSRF - user input flows to requests (CWE-918)"
+    languages: [python]
+    severity: ERROR
